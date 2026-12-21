@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-21",
+  "channelUrl": "https://www.youtube.com/@taalawokhbirkom",
+  "topics": [
+    {
+      "id": "adab",
+      "title": "آداب المسلم الصغير",
+      "color": "#E4DEFF"
+    },
+    {
+      "id": "akhlaq",
+      "title": "أخلاقي الجميلة",
+      "color": "#FBD6E5"
+    },
+    {
+      "id": "quran",
+      "title": "حكايات من القرآن",
+      "color": "#F9DCA4"
+    },
+    {
+      "id": "creation",
+      "title": "عجائب خلق الله",
+      "color": "#CAECC8"
+    },
+    {
+      "id": "letters",
+      "title": "حروف وأرقام",
+      "color": "#CCE3FD"
+    },
+    {
+      "id": "health",
+      "title": "صحتي وسلامتي",
+      "color": "#BFEEE5"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "kx9KJsdF-ks",
+      "title": "لِمَن هذه المحفظة؟ مغامرة المحققين الصغار",
+      "topic": "akhlaq",
+      "kind": "video",
+      "publishedAt": "2026-12-17T18:00:38+00:00",
+      "sources": [
+        "في الحلقة: ﴿إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا﴾ [النساء: 58]"
+      ]
+    },
+    {
+      "id": "3M1lJB5l2hg",
+      "title": "انقطعت الكهرباء! مغامرة مريم والبرق للأطفال",
+      "topic": "health",
+      "kind": "video",
+      "publishedAt": "2026-12-14T18:00:00+00:00"
+    },
+    {
+      "id": "euRB-F6rbhE",
+      "title": "مَن كسر الكوب؟ الصدق ولو خفنا",
+      "topic": "akhlaq",
+      "kind": "short",
+      "publishedAt": "2026-12-12T18:00:00+00:00"
+    },
+    {
+      "id": "XrBdpYcfqlI",
+      "title": "ليلة المبيت عند جدتي: آداب النوم ودعاء النوم للأطفال",
+      "topic": "adab",
+      "kind": "video",
+      "publishedAt": "2026-12-10T18:00:00+00:00"
+    },
+    {
+      "id": "X55SZt9bbcs",
+      "title": "مريم لا تريد أن تعطي سريرها! ضيفتنا أفنان",
+      "topic": "akhlaq",
+      "kind": "video",
+      "publishedAt": "2026-12-07T19:00:00+00:00"
+    },
+    {
+      "id": "Az3u6e1sOVE",
+      "title": "هل يسمعني الله إذا دعوتُ بصوت خفيف؟ دعاء يونس",
+      "topic": "quran",
+      "kind": "short",
+      "publishedAt": "2026-12-07T18:00:00+00:00"
+    },
+    {
+      "id": "Rph-RR5h8dY",
+      "title": "الجراثيم الصغيرة: كيف نغسل أيدينا؟",
+      "topic": "health",
+      "kind": "short",
+      "publishedAt": "2026-12-04T19:00:00+00:00"
+    },
+    {
+      "id": "wSRS4ShOSCE",
+      "title": "ليلة على السطح: لماذا يأتي الليل؟ وأين يذهب القمر؟",
+      "topic": "creation",
+      "kind": "video",
+      "publishedAt": "2026-12-04T18:00:00+00:00"
+    },
+    {
+      "id": "nAsW6-1vNC4",
+      "title": "طق طق... هل أدخل؟ أدب الاستئذان للأطفال",
+      "topic": "adab",
+      "kind": "short",
+      "publishedAt": "2026-12-02T18:00:00+00:00",
+      "sources": [
+        "«الاستئذان ثلاث، فإن أُذن لك وإلا فارجع» (متفق عليه)"
+      ],
+      "activity": "لعبة «الباب المغلق»: يقف أحد الوالدين خلف باب، ويطرق الطفل ويستأذن بلطف. إذا لم يُؤذن له يرجع مبتسماً ويحاول لاحقاً.",
+      "quiz": [
+        {
+          "question": "ماذا نفعل قبل أن ندخل غرفة غيرنا؟",
+          "choices": [
+            "نطرق الباب ونستأذن",
+            "ندخل بسرعة",
+            "ننادي بصوت عالٍ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "dm3zQsuGjiE",
+      "title": "عطس علي! ماذا نقول؟ آداب العطاس للأطفال",
+      "topic": "adab",
+      "kind": "short",
+      "publishedAt": "2026-11-30T18:00:00+00:00"
+    },
+    {
+      "id": "kc80wxC4tSQ",
+      "title": "رحلة الحديقة: عجائب خلق الله للأطفال",
+      "topic": "creation",
+      "kind": "video",
+      "publishedAt": "2026-11-25T18:00:00+00:00"
+    },
+    {
+      "id": "0Gyn2eJEmR4",
+      "title": "لماذا نقول بسم الله قبل الأكل؟ آداب الطعام للأطفال",
+      "topic": "adab",
+      "kind": "short",
+      "publishedAt": "2026-11-23T18:00:00+00:00"
+    },
+    {
+      "id": "qBgF-sR-3AU",
+      "title": "القطة العطشى",
+      "topic": "akhlaq",
+      "kind": "short",
+      "publishedAt": "2026-11-21T18:00:00+00:00",
+      "sources": [
+        "قال رسول الله ﷺ: «فِي كُلِّ كَبِدٍ رَطْبَةٍ أَجْرٌ» رواه البخاري ومسلم"
+      ]
+    },
+    {
+      "id": "M7QmMcXo5nU",
+      "title": "من أين يأتي المطر؟",
+      "topic": "creation",
+      "kind": "short",
+      "publishedAt": "2026-11-20T19:00:00+00:00"
+    },
+    {
+      "id": "2l9B4B8YsD4",
+      "title": "الكلمة الطيبة صدقة",
+      "topic": "akhlaq",
+      "kind": "short",
+      "publishedAt": "2026-11-20T18:00:00+00:00",
+      "sources": [
+        "«الحديث: رواه البخاري (2989) ومسلم (1009)»."
+      ]
+    }
+  ]
+}
