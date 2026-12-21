@@ -3,6 +3,10 @@ name: Update content
 on:
   schedule:
     - cron: '0 */6 * * *' # every 6 hours
+    # Episodes come out at 18:00 GMT: check often around that time so the
+    # episode and its questions reach the app within minutes.
+    - cron: '*/5 18 * * *'
+    - cron: '*/15 19 * * *'
   workflow_dispatch:
   push:
     paths:

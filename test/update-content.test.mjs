@@ -45,3 +45,11 @@ test('builds content: kinds, overrides, order, keeps old episodes', async () => 
   assert.equal(c.episodes[0].id, 'kx9KJsdF-ks');
   assert.equal(c.episodes.at(-1).id, 'oldOldOld01');
 });
+
+test('questions prepared before the video is out wait, then come with it', async () => {
+  const q = [{ question: 'سؤال؟', choices: ['أ', 'ب', 'ج'], answerIndex: 0 }];
+  const overrides = { futureVid01: { quiz: q }, 'kx9KJsdF-ks': { quiz: q } };
+  const c = await buildContent({ feedXml, existing: null, topics, overrides, fetchImpl: fakeFetch, today: '2026-12-21' });
+  assert.equal(c.episodes.some((e) => e.id === 'futureVid01'), false);
+  assert.deepEqual(c.episodes.find((e) => e.id === 'kx9KJsdF-ks').quiz, q);
+});
