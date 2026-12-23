@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
-import { buildContent, cleanTitle, extractSources, guessTopic, parseFeed } from '../scripts/update-content.mjs';
+import { buildContent, cleanTitle, extractSources, fetchFeed, guessTopic, parseFeed } from '../scripts/update-content.mjs';
 
 const feedXml = await readFile(new URL('./fixture-feed.xml', import.meta.url), 'utf8');
 const shorts = JSON.parse(await readFile(new URL('./fixture-shorts.json', import.meta.url), 'utf8'));
@@ -52,4 +52,24 @@ test('questions prepared before the video is out wait, then come with it', async
   const c = await buildContent({ feedXml, existing: null, topics, overrides, fetchImpl: fakeFetch, today: '2026-12-21' });
   assert.equal(c.episodes.some((e) => e.id === 'futureVid01'), false);
   assert.deepEqual(c.episodes.find((e) => e.id === 'kx9KJsdF-ks').quiz, q);
+});
+
+test('feed: tries again after an error, an empty answer and a lost connection', async () => {
+  const answers = [
+    () => ({ ok: false, status: 503 }),
+    () => ({ ok: true, text: async () => '<feed></feed>' }),
+    () => { throw new Error('socket hang up'); },
+    () => ({ ok: true, text: async () => feedXml }),
+  ];
+  const waits = [];
+  const xml = await fetchFeed({ fetchImpl: async () => answers.shift()(), sleep: async (s) => waits.push(s) });
+  assert.equal(xml, feedXml);
+  assert.deepEqual(waits, [15, 30, 60]);
+});
+
+test('feed: gives up with the reason when YouTube stays down', async () => {
+  let calls = 0;
+  const fetchImpl = async () => (calls++, { ok: false, status: 503 });
+  await assert.rejects(fetchFeed({ fetchImpl, sleep: async () => {} }), /Feed answered 503/);
+  assert.equal(calls, 5);
 });

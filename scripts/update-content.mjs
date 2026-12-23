@@ -112,6 +112,32 @@ async function isShort(id, fetchImpl) {
   return null; // unknown
 }
 
+/** Downloads the feed, trying again when YouTube is briefly unavailable. */
+export async function fetchFeed({ fetchImpl = fetch, delays = [15, 30, 60, 120], sleep } = {}) {
+  sleep ??= (seconds) => new Promise((r) => setTimeout(r, seconds * 1000));
+  for (let attempt = 0; ; attempt++) {
+    let problem;
+    try {
+      const res = await fetchImpl(FEED_URL, {
+        headers: { 'User-Agent': UA },
+        signal: AbortSignal.timeout(20_000),
+      });
+      if (res.ok) {
+        const xml = await res.text();
+        if (parseFeed(xml).length > 0) return xml;
+        problem = 'Feed has no videos';
+      } else {
+        problem = `Feed answered ${res.status}`;
+      }
+    } catch (e) {
+      problem = `Feed request failed: ${e.message}`;
+    }
+    if (attempt >= delays.length) throw new Error(`${problem}; keeping the current file.`);
+    console.log(`${problem}; trying again in ${delays[attempt]} s.`);
+    await sleep(delays[attempt]);
+  }
+}
+
 export async function buildContent({ feedXml, existing, topics, overrides, fetchImpl = fetch, today }) {
   const byId = new Map((existing?.episodes ?? []).map((e) => [e.id, e]));
 
@@ -170,9 +196,7 @@ async function main() {
   if (feedFile) {
     feedXml = await readFile(feedFile, 'utf8');
   } else {
-    const res = await fetch(FEED_URL, { headers: { 'User-Agent': UA } });
-    if (!res.ok) throw new Error(`Feed answered ${res.status}`);
-    feedXml = await res.text();
+    feedXml = await fetchFeed();
   }
   if (parseFeed(feedXml).length === 0) throw new Error('Feed has no videos; keeping the current file.');
 
