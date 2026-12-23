@@ -3,8 +3,8 @@ name: Update content
 on:
   schedule:
     - cron: '0 */6 * * *' # every 6 hours
-    # Episodes come out at 18:00 GMT: check often around that time so the
-    # episode and its questions reach the app within minutes.
+    # Backup for watch-release.yml, which waits for the 18:00 GMT episode.
+    # GitHub often starts these hours late or skips them.
     - cron: '*/5 18 * * *'
     - cron: '*/15 19 * * *'
   workflow_dispatch:
@@ -24,22 +24,13 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: node --test 'test/*.test.mjs'
-      - run: node scripts/update-content.mjs
-      - name: Commit if changed
-        run: |
-          if git diff --quiet -- content/content.json; then
-            echo "Nothing to commit"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/content.json
-          git commit -m "Update episodes"
-          git push
+      - run: bash scripts/publish.sh

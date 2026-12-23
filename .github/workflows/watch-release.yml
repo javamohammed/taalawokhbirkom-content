@@ -1,0 +1,28 @@
+name: Watch release
+
+on:
+  schedule:
+    # Episodes come out at 18:00 GMT, but GitHub starts scheduled runs hours
+    # late. Each run waits for 18:00; the spread makes sure one is ready.
+    - cron: '17 8,10,12,14,16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watch-release
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: bash scripts/watch-release.sh
