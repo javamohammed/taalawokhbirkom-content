@@ -44,7 +44,22 @@ export function needsVoice(videoId, index, q, recorded = {}) {
   return q.voice !== voiceId(videoId, index, text);
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Gemini's free tier allows few requests a minute: wait and retry when it says 429. */
 async function tts(text, cfg) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await ttsOnce(text, cfg);
+    } catch (e) {
+      if (!e.retryAfter || attempt >= 4) throw e;
+      console.log(`Gemini is busy, waiting ${e.retryAfter} s`);
+      await sleep(e.retryAfter * 1000);
+    }
+  }
+}
+
+async function ttsOnce(text, cfg) {
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${cfg.model}:generateContent`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
@@ -57,7 +72,16 @@ async function tts(text, cfg) {
       },
     }),
   });
-  if (!res.ok) throw new Error(`Gemini answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  if (!res.ok) {
+    const body = await res.text();
+    const err = new Error(`Gemini answered ${res.status}: ${body.slice(0, 300)}`);
+    if (res.status === 429 || res.status >= 500) {
+      const s = body.match(/"retryDelay":\s*"(\d+)/);
+      err.retryAfter = Math.min(s ? +s[1] + 2 : 30, 120);
+      if (/per day|PerDay/i.test(body)) err.retryAfter = 0; // daily quota: try again tomorrow
+    }
+    throw err;
+  }
   const json = await res.json();
   const data = json.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData?.data;
   if (!data) throw new Error('Gemini sent no audio');
@@ -84,6 +108,7 @@ function upload(file, id) {
 async function main() {
   for (const k of ['GEMINI_API_KEY', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY'])
     if (!process.env[k]) throw new Error(`${k} is missing (GitHub secret)`);
+  for (const tool of ['ffmpeg', 'aws']) execFileSync(tool, ['--version'], { stdio: 'ignore' }); // fail before spending Gemini quota
   const cfg = JSON.parse(fs.readFileSync(FILES.voice, 'utf8'));
   const overrides = JSON.parse(fs.readFileSync(FILES.overrides, 'utf8'));
   const content = JSON.parse(fs.readFileSync(FILES.content, 'utf8'));
@@ -103,6 +128,7 @@ async function main() {
         upload(mp3, id);
         q.voice = id;
         made++;
+        await sleep(7000); // stay under the free tier's requests per minute
         console.log(`✓ ${id}  ${text}`);
       } catch (e) {
         failed.push(`${videoId} #${i + 1}: ${e.message}`);
