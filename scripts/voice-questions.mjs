@@ -108,7 +108,8 @@ function upload(file, id) {
 async function main() {
   for (const k of ['GEMINI_API_KEY', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY'])
     if (!process.env[k]) throw new Error(`${k} is missing (GitHub secret)`);
-  for (const tool of ['ffmpeg', 'aws']) execFileSync(tool, ['--version'], { stdio: 'ignore' }); // fail before spending Gemini quota
+  execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' });
+  execFileSync('aws', ['--version'], { stdio: 'ignore' }); // fail before spending Gemini quota
   const cfg = JSON.parse(fs.readFileSync(FILES.voice, 'utf8'));
   const overrides = JSON.parse(fs.readFileSync(FILES.overrides, 'utf8'));
   const content = JSON.parse(fs.readFileSync(FILES.content, 'utf8'));
