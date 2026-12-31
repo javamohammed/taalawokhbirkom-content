@@ -1,0 +1,6 @@
+{
+  "_help": "Voice of the episode questions, made by scripts/voice-questions.mjs with Gemini TTS. Use the same voice and style as the app's recordings.",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Kore",
+  "style": "Warm, cheerful and clear voice for young children, in clear Modern Standard Arabic, calm pace"
+}
