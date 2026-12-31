@@ -21,7 +21,7 @@ concurrency:
 jobs:
   voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
         with:
@@ -30,6 +30,8 @@ jobs:
         with:
           node-version: 22
       - run: node --test test/voice-questions.test.mjs
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: Make missing voices
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
