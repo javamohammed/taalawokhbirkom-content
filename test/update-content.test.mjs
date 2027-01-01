@@ -73,3 +73,8 @@ test('feed: gives up with the reason when YouTube stays down', async () => {
   await assert.rejects(fetchFeed({ fetchImpl, sleep: async () => {} }), /Feed answered 503/);
   assert.equal(calls, 5);
 });
+
+test('feed: a long outage is marked as YouTube being down', async () => {
+  const down = async () => ({ ok: false, status: 503, text: async () => '' });
+  await assert.rejects(fetchFeed({ fetchImpl: down, delays: [0, 0], sleep: async () => {} }), (e) => e.feedDown === true && /503/.test(e.message));
+});
