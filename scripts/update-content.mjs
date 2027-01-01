@@ -132,7 +132,11 @@ export async function fetchFeed({ fetchImpl = fetch, delays = [15, 30, 60, 120],
     } catch (e) {
       problem = `Feed request failed: ${e.message}`;
     }
-    if (attempt >= delays.length) throw new Error(`${problem}; keeping the current file.`);
+    if (attempt >= delays.length) {
+      const err = new Error(`${problem}; keeping the current file.`);
+      err.feedDown = true; // YouTube's problem, not ours: the next run tries again
+      throw err;
+    }
     console.log(`${problem}; trying again in ${delays[attempt]} s.`);
     await sleep(delays[attempt]);
   }
@@ -222,6 +226,11 @@ async function main() {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   main().catch((e) => {
+    if (e.feedDown) {
+      // A warning, not a failed run: no failure email for a short YouTube outage.
+      console.log(`::warning::${e.message}`);
+      return;
+    }
     console.error(e.message);
     process.exit(1);
   });
